@@ -8,6 +8,11 @@ import PageTransition from "../components/animations/PageTransition";
 export const metadata: Metadata = {
   title: "Maria Espigiorin",
   description: "Portfolio de Maria Espigiorin",
+  icons: {
+    icon: "/logo-maria.png",
+    shortcut: "/logo-maria.png",
+    apple: "/logo-maria.png",
+  },
 };
 
 export default function RootLayout({
