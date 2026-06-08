@@ -1,0 +1,202 @@
+import Image from "next/image";
+import Link from "next/link";
+import Header from "../../../components/layout/Header";
+import Footer from "../../../components/layout/Footer";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import FadeIn from "../../../components/animations/FadeIn";
+import MagneticButton from "../../../components/animations/MagneticButton";
+import Reveal from "../../../components/animations/Reveal";
+import { projects } from "../../../data/projects";
+
+const project = projects.find((item) => item.slug === "martial-spirit")!;
+
+export default function MartialSpiritPage() {
+  return (
+    <>
+      <Header />
+
+      <main data-theme="dark" className="bg-[#050B09] text-white">
+        <section data-theme="dark" className="px-8 pb-28 pt-40">
+          <div className="mx-auto max-w-[1500px]">
+            <Link
+              href="/#projetos"
+              data-cursor="Voltar"
+              className="mb-16 inline-flex items-center gap-3 font-body text-xs font-bold uppercase tracking-[0.18em] text-white/45"
+            >
+              <ArrowLeft size={16} />
+              Voltar para projetos
+            </Link>
+
+            <p className="font-body mb-8 text-xs font-bold uppercase tracking-[0.35em] text-[#5C7B68]">
+              Case Study
+            </p>
+
+            <h1 className="font-clash max-w-5xl text-6xl font-medium leading-[0.92] tracking-[-0.05em] md:text-8xl">
+              <Reveal>Martial Spirit</Reveal>
+              <Reveal delay={0.08}>Game design,</Reveal>
+              <Reveal delay={0.16}>UI e experiência.</Reveal>
+            </h1>
+
+            <div className="mt-12 grid gap-8 lg:grid-cols-[0.8fr_1fr]">
+              <FadeIn>
+                <p className="font-body max-w-xl text-lg leading-relaxed text-white/60">
+                  RPG educacional em 3D inspirado nos valores do Karate-Do,
+                  conectando narrativa, mecânicas, interface e filosofia.
+                </p>
+              </FadeIn>
+
+              <div className="grid grid-cols-2 gap-6 font-body text-sm">
+                <div>
+                  <p className="text-white/35">Tipo</p>
+                  <p className="mt-2">Game Design</p>
+                </div>
+                <div>
+                  <p className="text-white/35">Entregas</p>
+                  <p className="mt-2">UI, narrativa, website, identidade</p>
+                </div>
+                <div>
+                  <p className="text-white/35">Área</p>
+                  <p className="mt-2">Jogos & Educação</p>
+                </div>
+                <div>
+                  <p className="text-white/35">Ano</p>
+                  <p className="mt-2">2025</p>
+                </div>
+              </div>
+            </div>
+
+            <FadeIn
+              data-cursor="Projeto"
+              className="mt-20 h-[760px] overflow-hidden rounded-[40px] bg-white/5"
+            >
+              <Image
+                src={project.cover}
+                alt="Martial Spirit"
+                width={1600}
+                height={1000}
+                className="h-full w-full object-cover"
+                priority
+              />
+            </FadeIn>
+          </div>
+        </section>
+
+        <section data-theme="dark" className="px-8 py-28">
+          <div className="mx-auto grid max-w-[1500px] gap-16 lg:grid-cols-[0.7fr_1fr]">
+            <FadeIn>
+              <p className="font-body mb-6 text-xs font-bold uppercase tracking-[0.3em] text-[#5C7B68]">
+                Contexto
+              </p>
+              <h2 className="font-clash text-5xl font-medium leading-[1] tracking-[-0.04em]">
+                <Reveal>Um jogo sobre disciplina, respeito e superação.</Reveal>
+              </h2>
+            </FadeIn>
+
+            <FadeIn className="space-y-8 font-body text-lg leading-relaxed text-white/60">
+              <p>
+                Martial Spirit nasceu como um projeto de conclusão técnico, com
+                o objetivo de apresentar o Karate-Do para além da visão de
+                combate.
+              </p>
+              <p>
+                A proposta une exploração, puzzles, combate técnico e escolhas
+                narrativas para transmitir valores como autocontrole, respeito e
+                disciplina.
+              </p>
+            </FadeIn>
+          </div>
+        </section>
+
+        <section
+          data-theme="light"
+          className="bg-[#F6F3ED] px-8 py-28 text-[#171717]"
+        >
+          <div className="mx-auto max-w-[1500px]">
+            <p className="font-body mb-6 text-xs font-bold uppercase tracking-[0.3em] text-[#264D3E]">
+              Sistema de experiência
+            </p>
+
+            <h2 className="font-clash max-w-4xl text-5xl font-medium leading-[1] tracking-[-0.04em] md:text-7xl">
+              <Reveal>Narrativa, mecânica e interface trabalhando juntas.</Reveal>
+            </h2>
+
+            <div className="mt-16 grid gap-6 md:grid-cols-3">
+              {["Narrativa", "Interface", "Gameplay"].map((item, index) => (
+                <FadeIn
+                  key={item}
+                  delay={index * 0.08}
+                  className="rounded-[32px] border border-black/10 bg-white/40 p-8"
+                >
+                  <p className="font-body text-xs font-bold uppercase tracking-[0.2em] text-black/40">
+                    0{index + 1}
+                  </p>
+                  <h3 className="font-clash mt-8 text-3xl font-medium">
+                    {item}
+                  </h3>
+                  <p className="font-body mt-4 leading-relaxed text-black/55">
+                    Elementos pensados para reforçar aprendizado, emoção e
+                    clareza durante a experiência.
+                  </p>
+                </FadeIn>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section data-theme="dark" className="px-8 py-28">
+          <div className="mx-auto grid max-w-[1500px] gap-6 md:grid-cols-2">
+            <FadeIn className="h-[620px] overflow-hidden rounded-[36px] bg-white/5">
+              <Image
+                src={project.gallery[0]}
+                alt="Martial Spirit gameplay"
+                width={900}
+                height={1000}
+                className="h-full w-full object-cover"
+              />
+            </FadeIn>
+
+            <FadeIn delay={0.08} className="h-[620px] overflow-hidden rounded-[36px] bg-white/5">
+              <Image
+                src={project.gallery[1]}
+                alt="Martial Spirit interface"
+                width={900}
+                height={1000}
+                className="h-full w-full object-cover"
+              />
+            </FadeIn>
+          </div>
+        </section>
+
+        <section data-theme="dark" className="px-8 pb-32">
+          <div className="mx-auto max-w-[1500px] rounded-[48px] bg-[#264D3E] p-12 text-white lg:p-20">
+            <p className="font-body mb-6 text-xs font-bold uppercase tracking-[0.3em] text-white/45">
+              Resultado
+            </p>
+
+            <h2 className="font-clash max-w-5xl text-5xl font-medium leading-[1] tracking-[-0.04em] md:text-7xl">
+              <Reveal>
+                Um projeto que conecta educação, identidade visual e experiência
+                interativa.
+              </Reveal>
+            </h2>
+
+            <MagneticButton className="inline-flex">
+              <Link
+                href="/#projetos"
+                data-cursor="Ver case"
+                className="mt-12 inline-flex items-center gap-4 font-body text-xs font-bold uppercase tracking-[0.18em] text-white/75"
+              >
+                Ver outros projetos
+                <span className="flex h-12 w-12 items-center justify-center rounded-full border border-white/20">
+                  <ArrowUpRight size={16} />
+                </span>
+              </Link>
+            </MagneticButton>
+          </div>
+        </section>
+      </main>
+
+      <Footer />
+    </>
+  );
+}

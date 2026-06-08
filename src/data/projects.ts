@@ -1,0 +1,60 @@
+export type Project = {
+  id: string;
+  slug: string;
+  title: string;
+  category: string;
+  type: string;
+  image: string;
+  cover: string;
+  gallery: string[];
+  description: string;
+};
+
+export const projects: Project[] = [
+  {
+    id: "01",
+    slug: "farbenblind",
+    title: "Farbenblind",
+    category: "Branding",
+    type: "Identidade Visual",
+    image: "/projects/farbenblind-1.jpg",
+    cover: "/projects/farbenblind-1.jpg",
+    gallery: ["/projects/farbenblind-2.jpeg", "/projects/farbenblind-3.jpeg"],
+    description:
+      "Identidade visual e direção de arte para cervejaria artesanal.",
+  },
+  {
+    id: "02",
+    title: "Tropdan",
+    slug: "tropdan",
+    category: "Web Design",
+    type: "Website & E-commerce",
+    image: "/projects/tropdan-1.png",
+    cover: "/projects/tropdan-1.png",
+    gallery: ["/projects/tropdan-2.png", "/projects/tropdan-3.png"],
+    description:
+      "Presença digital para uma marca de alimentos derivados da banana.",
+  },
+  {
+    id: "03",
+    title: "Martial Spirit",
+    slug: "martial-spirit",
+    category: "Game Design",
+    type: "UI/UX & Narrativa",
+    image: "/projects/martial-spirit-1.png",
+    cover: "/projects/martial-spirit-1.png",
+    gallery: ["/projects/martial-spirit-2.png", "/projects/martial-spirit-3.png"],
+    description: "RPG educacional inspirado nos valores do Karate-Do.",
+  },
+  {
+    id: "04",
+    title: "Portfolio",
+    slug: "portfolio",
+    category: "UI Design",
+    type: "Front-end",
+    image: "/projects/portfolio-1.png",
+    cover: "/projects/portfolio-1.png",
+    gallery: ["/projects/portfolio-2.png", "/projects/portfolio-3.png"],
+    description: "Portfólio pessoal com foco em design, branding e tecnologia.",
+  },
+];
