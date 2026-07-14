@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { projects } from "../../data/projects";
 import FadeIn from "../animations/FadeIn";
 import MagneticButton from "../animations/MagneticButton";
@@ -19,9 +19,56 @@ const projectTransition = {
 
 export default function ProjectsShowcase() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [featuredIndex, setFeaturedIndex] = useState(0);
+  const [visibleCount, setVisibleCount] = useState(1);
+  const [slideDirection, setSlideDirection] = useState(1);
+  const featuredCarouselRef = useRef<HTMLDivElement>(null);
   const latest = projects[activeIndex];
   const currentProjectNumber = String(activeIndex + 1).padStart(2, "0");
   const totalProjects = String(projects.length).padStart(2, "0");
+  const currentFeaturedNumber = String(featuredIndex + 1).padStart(2, "0");
+
+  useEffect(() => {
+    const carousel = featuredCarouselRef.current;
+
+    if (!carousel) {
+      return;
+    }
+
+    const gap = 24;
+    const cardMinWidth = 280;
+
+    const updateVisibleCount = () => {
+      const containerWidth = carousel.getBoundingClientRect().width;
+      const nextVisibleCount = Math.min(
+        projects.length,
+        Math.max(
+          1,
+          Math.floor((containerWidth + gap) / (cardMinWidth + gap)),
+        ),
+      );
+
+      setVisibleCount(nextVisibleCount);
+    };
+
+    updateVisibleCount();
+
+    const observer = new ResizeObserver(updateVisibleCount);
+    observer.observe(carousel);
+
+    return () => {
+      observer.disconnect();
+    };
+  }, []);
+
+  const visibleProjects = useMemo(
+    () =>
+      Array.from({ length: visibleCount }, (_, index) => {
+        const projectIndex = (featuredIndex + index) % projects.length;
+        return projects[projectIndex];
+      }),
+    [featuredIndex, visibleCount],
+  );
 
   function showPreviousProject() {
     setActiveIndex((currentIndex) =>
@@ -31,6 +78,20 @@ export default function ProjectsShowcase() {
 
   function showNextProject() {
     setActiveIndex((currentIndex) =>
+      currentIndex === projects.length - 1 ? 0 : currentIndex + 1,
+    );
+  }
+
+  function showPreviousFeaturedProjects() {
+    setSlideDirection(-1);
+    setFeaturedIndex((currentIndex) =>
+      currentIndex === 0 ? projects.length - 1 : currentIndex - 1,
+    );
+  }
+
+  function showNextFeaturedProjects() {
+    setSlideDirection(1);
+    setFeaturedIndex((currentIndex) =>
       currentIndex === projects.length - 1 ? 0 : currentIndex + 1,
     );
   }
@@ -181,23 +242,79 @@ export default function ProjectsShowcase() {
             </h2>
           </div>
 
-          <MagneticButton className="hidden md:block">
-            <Link
-              href="/#projetos"
-              data-cursor="Abrir"
-              className="block rounded-full border border-white/15 px-6 py-4 font-body text-xs font-bold uppercase tracking-wide text-white/70 transition hover:bg-white hover:text-black"
-            >
-              Ver todos os projetos
-            </Link>
-          </MagneticButton>
+          <div className="hidden items-center gap-4 font-body text-sm text-white/55 md:flex">
+            <span>{currentFeaturedNumber}</span>
+            <span className="h-px w-12 bg-white/25" />
+            <span>{totalProjects}</span>
+
+            <div className="ml-4 flex gap-3">
+              <button
+                type="button"
+                aria-label="Projetos anteriores"
+                data-cursor="Abrir"
+                onClick={showPreviousFeaturedProjects}
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 transition hover:bg-white hover:text-black"
+              >
+                <ChevronLeft size={16} />
+              </button>
+
+              <button
+                type="button"
+                aria-label="Próximos projetos"
+                data-cursor="Abrir"
+                onClick={showNextFeaturedProjects}
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 transition hover:bg-white hover:text-black"
+              >
+                <ChevronRight size={16} />
+              </button>
+            </div>
+          </div>
         </div>
 
-        <div className="flex gap-5 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-4 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:grid md:gap-6 md:overflow-visible md:pb-0 md:snap-none md:grid-cols-2 xl:grid-cols-4">
-          {projects.map((project, index) => (
+        <div className="mb-8 flex items-center gap-4 font-body text-sm text-white/55 md:hidden">
+          <span>{currentFeaturedNumber}</span>
+          <span className="h-px w-12 bg-white/25" />
+          <span>{totalProjects}</span>
+
+          <div className="ml-2 flex gap-3">
+            <button
+              type="button"
+              aria-label="Projetos anteriores"
+              data-cursor="Abrir"
+              onClick={showPreviousFeaturedProjects}
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 transition hover:bg-white hover:text-black"
+            >
+              <ChevronLeft size={16} />
+            </button>
+
+            <button
+              type="button"
+              aria-label="Próximos projetos"
+              data-cursor="Abrir"
+              onClick={showNextFeaturedProjects}
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 transition hover:bg-white hover:text-black"
+            >
+              <ChevronRight size={16} />
+            </button>
+          </div>
+        </div>
+
+        <div ref={featuredCarouselRef} className="overflow-hidden">
+          <motion.div
+            key={`${featuredIndex}-${visibleCount}`}
+            className="grid gap-6"
+            style={{
+              gridTemplateColumns: `repeat(${visibleCount}, minmax(0, 1fr))`,
+            }}
+            initial={{ x: slideDirection * 36, opacity: 0.94 }}
+            animate={{ x: 0, opacity: 1 }}
+            transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1] }}
+          >
+          {visibleProjects.map((project, index) => (
             <FadeIn
               key={project.id}
               delay={index * 0.08}
-              className="min-w-[86vw] shrink-0 snap-center md:min-w-0 md:shrink"
+              className="min-w-0"
             >
               <motion.div
                 whileHover={{ y: -10 }}
@@ -252,6 +369,7 @@ export default function ProjectsShowcase() {
               </motion.div>
             </FadeIn>
           ))}
+          </motion.div>
         </div>
       </div>
     </section>
