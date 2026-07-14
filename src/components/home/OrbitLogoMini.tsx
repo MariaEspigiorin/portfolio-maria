@@ -1,11 +1,62 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
+import { useEffect, useState } from "react";
 
 export default function OrbitLogoMini() {
+  const [renderFullOrbit, setRenderFullOrbit] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
+
+  useEffect(() => {
+    const orbitQuery = window.matchMedia(
+      "(min-width: 1280px) and (prefers-reduced-motion: no-preference)",
+    );
+    const updateOrbit = () => setRenderFullOrbit(orbitQuery.matches);
+
+    updateOrbit();
+    orbitQuery.addEventListener("change", updateOrbit);
+
+    return () => {
+      orbitQuery.removeEventListener("change", updateOrbit);
+    };
+  }, []);
+
+  if (!renderFullOrbit) {
+    return (
+      <div className="relative mx-auto flex min-h-[260px] w-full max-w-[320px] items-center justify-center overflow-hidden [mask-image:radial-gradient(ellipse_at_center,black_58%,rgba(0,0,0,0.86)_76%,transparent_100%)] xl:hidden">
+        <div className="absolute h-[210px] w-[210px] rounded-full bg-[#264D3E]/20 blur-2xl" />
+        <motion.div
+          className="absolute h-[220px] w-[220px] rounded-full border border-white/[0.07]"
+          animate={prefersReducedMotion ? undefined : { rotate: 360 }}
+          transition={{ duration: 55, repeat: Infinity, ease: "linear" }}
+        />
+        <motion.div
+          className="absolute h-[140px] w-[270px] rotate-[-16deg] rounded-[50%] border border-white/[0.08]"
+          animate={prefersReducedMotion ? undefined : { rotate: -360 }}
+          transition={{ duration: 65, repeat: Infinity, ease: "linear" }}
+        />
+        <motion.div
+          className="relative z-10"
+          animate={prefersReducedMotion ? undefined : { y: [0, -6, 0] }}
+          transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+        >
+          <Image
+            src="/logo-maria.png"
+            alt="Logo Maria Espigiorin"
+            width={170}
+            height={170}
+            sizes="170px"
+            loading="lazy"
+            className="h-[170px] w-[170px] drop-shadow-[0_20px_40px_rgba(38,77,62,0.35)]"
+          />
+        </motion.div>
+      </div>
+    );
+  }
+
   return (
-    <div className="relative flex min-h-[460px] items-center justify-center overflow-hidden">
+    <div className="relative hidden min-h-[460px] items-center justify-center overflow-hidden xl:flex">
       <div className="absolute h-[360px] w-[360px] rounded-full bg-[#264D3E]/20 blur-[80px]" />
       <div className="absolute h-[260px] w-[260px] rounded-full bg-[#4F7D95]/10 blur-[60px]" />
 
@@ -88,6 +139,8 @@ export default function OrbitLogoMini() {
           alt="Logo Maria Espigiorin"
           width={170}
           height={170}
+          sizes="170px"
+          loading="lazy"
           className="relative z-10 drop-shadow-[0_25px_55px_rgba(38,77,62,0.45)]"
         />
       </motion.div>

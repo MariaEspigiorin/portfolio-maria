@@ -47,17 +47,17 @@ export default function Testimonials() {
   return (
     <section
       data-theme="dark"
-      className="relative overflow-hidden bg-[#050B09] px-8 py-32 text-white"
+      className="relative overflow-hidden bg-[#050B09] px-5 py-20 text-white sm:px-6 md:px-8 md:py-32"
     >
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_40%,rgba(38,77,62,0.22),transparent_35%)]" />
 
-      <FadeIn className="relative mx-auto grid max-w-[1500px] gap-20 lg:grid-cols-[0.75fr_1fr]">
+      <FadeIn className="relative mx-auto grid max-w-[1500px] gap-12 lg:grid-cols-[0.75fr_1fr] lg:gap-20">
         <div>
           <p className="font-body mb-8 text-xs font-bold uppercase tracking-[0.3em] text-white/35">
             Depoimentos
           </p>
 
-          <h2 className="font-clash text-5xl font-medium leading-[1] tracking-[-0.03em] md:text-6xl">
+          <h2 className="font-clash text-4xl font-medium leading-[1] tracking-[-0.03em] sm:text-5xl md:text-6xl">
             <Reveal>O que clientes</Reveal>
             <Reveal delay={0.08}>dizem sobre meu</Reveal>
             <Reveal delay={0.16}>
@@ -68,10 +68,10 @@ export default function Testimonials() {
 
         <div>
           <FadeIn delay={0.12}>
-            <div className="rounded-[32px] border border-white/10 bg-white/[0.035] p-10 shadow-2xl shadow-black/20">
+            <div className="rounded-[24px] border border-white/10 bg-white/[0.035] p-6 shadow-2xl shadow-black/20 sm:p-10 md:rounded-[32px]">
               <Quote size={38} className="text-[#5C7B68]" />
 
-              <p className="font-body mt-8 max-w-2xl text-xl leading-relaxed text-white/75">
+              <p className="font-body mt-8 max-w-2xl text-lg leading-relaxed text-white/75 sm:text-xl">
                 {activeTestimonial.text}
               </p>
 
@@ -92,7 +92,7 @@ export default function Testimonials() {
             </div>
           </FadeIn>
 
-          <div className="mt-8 flex items-center justify-end gap-5">
+          <div className="mt-8 flex flex-wrap items-center justify-end gap-4 sm:gap-5">
             <span className="font-body text-sm text-white/60">
               {currentTestimonialNumber}
             </span>

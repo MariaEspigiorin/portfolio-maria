@@ -1,11 +1,74 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
+import { useEffect, useState } from "react";
 
 export default function OrbitLogo() {
+  const [renderFullOrbit, setRenderFullOrbit] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
+
+  useEffect(() => {
+    const orbitQuery = window.matchMedia(
+      "(min-width: 1280px) and (prefers-reduced-motion: no-preference)",
+    );
+    const updateOrbit = () => setRenderFullOrbit(orbitQuery.matches);
+
+    updateOrbit();
+    orbitQuery.addEventListener("change", updateOrbit);
+
+    return () => {
+      orbitQuery.removeEventListener("change", updateOrbit);
+    };
+  }, []);
+
+  if (!renderFullOrbit) {
+    return (
+      <div className="relative mx-auto flex min-h-[300px] w-full max-w-[320px] items-center justify-center overflow-hidden [mask-image:radial-gradient(ellipse_at_center,black_58%,rgba(0,0,0,0.86)_76%,transparent_100%)] sm:min-h-[360px] sm:max-w-[380px] xl:hidden">
+        <div className="absolute h-[220px] w-[220px] rounded-full bg-[#264D3E]/10 blur-2xl sm:h-[260px] sm:w-[260px]" />
+
+        <motion.div
+          className="absolute h-[250px] w-[250px] rounded-full border border-black/[0.08] sm:h-[300px] sm:w-[300px]"
+          animate={prefersReducedMotion ? undefined : { rotate: 360 }}
+          transition={{ duration: 55, repeat: Infinity, ease: "linear" }}
+        />
+
+        <motion.div
+          className="absolute h-[160px] w-[290px] rotate-[-14deg] rounded-[50%] border border-black/[0.08] sm:h-[190px] sm:w-[340px]"
+          animate={prefersReducedMotion ? undefined : { rotate: -360 }}
+          transition={{ duration: 65, repeat: Infinity, ease: "linear" }}
+        />
+
+        <motion.span
+          className="absolute h-2.5 w-2.5 rounded-full bg-[#4F7D95] shadow-[0_0_18px_rgba(79,125,149,0.55)]"
+          animate={
+            prefersReducedMotion ? undefined : { rotate: 360, scale: [1, 1.2, 1] }
+          }
+          transition={{ duration: 24, repeat: Infinity, ease: "linear" }}
+          style={{ transformOrigin: "120px 24px" }}
+        />
+
+        <motion.div
+          className="relative z-10"
+          animate={prefersReducedMotion ? undefined : { y: [0, -8, 0] }}
+          transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+        >
+          <Image
+            src="/logo-maria.png"
+            alt="Logo Maria Espigiorin"
+            width={250}
+            height={250}
+            sizes="(max-width: 640px) 220px, 250px"
+            priority
+            className="h-[220px] w-[220px] drop-shadow-[0_22px_38px_rgba(38,77,62,0.2)] sm:h-[250px] sm:w-[250px]"
+          />
+        </motion.div>
+      </div>
+    );
+  }
+
   return (
-    <div className="relative flex min-h-[620px] items-center justify-center overflow-visible">
+    <div className="relative hidden min-h-[620px] items-center justify-center overflow-visible xl:flex">
       <div className="absolute h-[720px] w-[720px] rounded-full bg-[#264D3E]/10 blur-[140px]" />
       <div className="absolute h-[520px] w-[520px] rounded-full bg-[#4F7D95]/8 blur-[120px]" />
 
@@ -88,6 +151,7 @@ export default function OrbitLogo() {
           alt="Logo Maria Espigiorin"
           width={470}
           height={470}
+          sizes="470px"
           priority
           className="relative z-10 drop-shadow-[0_35px_70px_rgba(38,77,62,0.25)]"
         />

@@ -20,27 +20,27 @@ const services = [
     icon: Brush,
   },
   {
-    title: "Web Design",
+    title: "Web Design & Sites",
     description:
-      "Sites institucionais, landing pages e plataformas com foco em experiência e conversão.",
+      "Sites institucionais, landing pages e plataformas com foco em experiência, presença digital e conversão.",
     details:
-      "Criação de interfaces para websites com estrutura visual forte, navegação clara, responsividade e foco em apresentar produtos, serviços e marcas de forma profissional.",
+      "Criação de sites com estrutura visual forte, navegação clara, responsividade e foco em apresentar produtos, serviços e marcas de forma profissional.",
     icon: Layers,
   },
   {
-    title: "UI/UX Design",
+    title: "UI/UX & Aplicativos",
     description:
-      "Interfaces objetivas, acessíveis e centradas no usuário para produtos digitais.",
+      "Interfaces objetivas, acessíveis e centradas no usuário para produtos digitais e aplicativos.",
     details:
-      "Construção de fluxos, wireframes, protótipos e interfaces pensadas para usabilidade, clareza, estética e experiência do usuário.",
+      "Construção de fluxos, wireframes, protótipos e interfaces pensadas para usabilidade, clareza, estética e experiência do usuário em produtos digitais.",
     icon: Compass,
   },
   {
-    title: "Desenvolvimento Front-end",
+    title: "Desenvolvimento de Sistemas & Front-end",
     description:
-      "Implementação de interfaces com código limpo, performance e responsividade.",
+      "Construção de interfaces e sistemas digitais, integração com APIs e desenvolvimento de experiências conectadas à lógica do produto.",
     details:
-      "Desenvolvimento de páginas e interfaces usando tecnologias modernas, unindo design visual, performance, responsividade e boas práticas de front-end.",
+      "Desenvolvimento de páginas, interfaces e sistemas digitais usando tecnologias modernas, unindo design visual, integrações, lógica de produto e boas práticas de front-end.",
     icon: Code2,
   },
 ];
@@ -51,13 +51,13 @@ export default function ServicesPage() {
       <Header />
 
       <main className="bg-[#F6F3ED] text-[#171717]">
-        <section className="relative overflow-hidden px-8 pb-28 pt-40">
+        <section className="relative overflow-hidden px-5 pb-20 pt-32 sm:px-6 md:px-8 md:pb-28 md:pt-40">
           <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(0,0,0,0.045)_1px,transparent_1px),linear-gradient(to_bottom,rgba(0,0,0,0.045)_1px,transparent_1px)] bg-[size:120px_120px]" />
 
           <div className="relative mx-auto max-w-[1500px]">
             <Link
               href="/#servicos"
-              className="mb-16 inline-flex items-center gap-3 font-body text-xs font-bold uppercase tracking-[0.18em] text-black/45"
+              className="mb-12 inline-flex items-center gap-3 font-body text-xs font-bold uppercase tracking-[0.18em] text-black/45 md:mb-16"
             >
               <ArrowLeft size={16} />
               Voltar para home
@@ -67,19 +67,19 @@ export default function ServicesPage() {
               Serviços
             </p>
 
-            <h1 className="font-clash max-w-6xl text-6xl font-medium leading-[0.92] tracking-[-0.05em] md:text-8xl">
-              Soluções para criar marcas, interfaces e experiências digitais.
+            <h1 className="font-clash max-w-6xl text-[38px] font-medium leading-[1] tracking-[-0.04em] min-[390px]:text-[42px] sm:text-5xl md:text-8xl md:leading-[0.92] md:tracking-[-0.05em]">
+              Soluções para criar marcas, sites, aplicativos e sistemas digitais.
             </h1>
 
-            <p className="font-body mt-10 max-w-2xl text-lg leading-relaxed text-black/55">
+            <p className="font-body mt-8 max-w-2xl text-base leading-relaxed text-black/55 md:mt-10 md:text-lg">
               Atuo entre estratégia, identidade visual, UI/UX e desenvolvimento
-              front-end para transformar ideias em produtos digitais completos,
-              funcionais e memoráveis.
+              front-end para transformar ideias em sites, aplicativos e sistemas
+              digitais funcionais e memoráveis.
             </p>
           </div>
         </section>
 
-        <section className="px-8 py-28">
+        <section className="px-5 py-20 sm:px-6 md:px-8 md:py-28">
           <div className="mx-auto grid max-w-[1500px] gap-6">
             {services.map((service, index) => {
               const Icon = service.icon;
@@ -87,7 +87,7 @@ export default function ServicesPage() {
               return (
                 <article
                   key={service.title}
-                  className="group grid gap-10 rounded-[36px] border border-black/10 bg-white/40 p-8 transition duration-300 hover:bg-[#264D3E] hover:text-white lg:grid-cols-[100px_0.8fr_1.1fr]"
+                  className="group grid gap-6 rounded-[28px] border border-black/10 bg-white/40 p-5 transition duration-300 hover:bg-[#264D3E] hover:text-white sm:p-8 md:rounded-[36px] lg:grid-cols-[100px_0.8fr_1.1fr] lg:gap-10"
                 >
                   <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-black/10 group-hover:border-white/20">
                     <Icon size={24} strokeWidth={1.6} />
@@ -98,7 +98,7 @@ export default function ServicesPage() {
                       0{index + 1}
                     </p>
 
-                    <h2 className="font-clash text-4xl font-medium tracking-[-0.04em] md:text-5xl">
+                    <h2 className="font-clash text-3xl font-medium tracking-[-0.04em] md:text-5xl">
                       {service.title}
                     </h2>
 
@@ -116,13 +116,13 @@ export default function ServicesPage() {
           </div>
         </section>
 
-        <section className="px-8 pb-32">
-          <div className="mx-auto max-w-[1500px] rounded-[48px] bg-[#050B09] p-12 text-white lg:p-20">
+        <section className="px-5 pb-24 sm:px-6 md:px-8 md:pb-32">
+          <div className="mx-auto max-w-[1500px] rounded-[28px] bg-[#050B09] p-6 text-white sm:p-12 md:rounded-[48px] lg:p-20">
             <p className="font-body mb-6 text-xs font-bold uppercase tracking-[0.3em] text-white/35">
               Vamos conversar
             </p>
 
-            <h2 className="font-clash max-w-4xl text-5xl font-medium leading-[1] tracking-[-0.04em] md:text-7xl">
+            <h2 className="font-clash max-w-4xl text-4xl font-medium leading-[1] tracking-[-0.04em] sm:text-5xl md:text-7xl">
               Tem uma ideia que precisa ganhar forma?
             </h2>
 

@@ -2,13 +2,20 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { useState } from "react";
 import { projects } from "../../data/projects";
 import FadeIn from "../animations/FadeIn";
 import MagneticButton from "../animations/MagneticButton";
 import Reveal from "../animations/Reveal";
+
+const projectTransition = {
+  initial: { opacity: 0, y: 16 },
+  animate: { opacity: 1, y: 0 },
+  exit: { opacity: 0, y: -12 },
+  transition: { duration: 0.32, ease: [0.22, 1, 0.36, 1] },
+} as const;
 
 export default function ProjectsShowcase() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -30,8 +37,8 @@ export default function ProjectsShowcase() {
 
   return (
     <section id="projetos" data-theme="dark" className="bg-[#050B09] text-white">
-      <div className="mx-auto max-w-[1500px] px-8 py-28">
-        <div className="mb-28 grid items-center gap-14 lg:grid-cols-[0.9fr_1.1fr]">
+      <div className="mx-auto max-w-[1500px] px-5 py-20 sm:px-6 md:px-8 md:py-28">
+        <div className="mb-20 grid items-center gap-10 md:gap-14 lg:mb-28 lg:grid-cols-[0.9fr_1.1fr]">
           <div>
             <FadeIn>
               <p className="mb-8 font-body text-xs font-bold uppercase tracking-[0.3em] text-white/35">
@@ -39,20 +46,40 @@ export default function ProjectsShowcase() {
               </p>
             </FadeIn>
 
-            <h2 className="font-clash text-6xl font-medium tracking-[-0.03em]">
-              <Reveal>{latest.title}</Reveal>
+            <h2 className="font-clash text-4xl font-medium tracking-[-0.03em] sm:text-5xl md:text-6xl">
+              <AnimatePresence mode="wait">
+                <motion.span
+                  key={latest.slug}
+                  className="block"
+                  {...projectTransition}
+                >
+                  {latest.title}
+                </motion.span>
+              </AnimatePresence>
             </h2>
 
             <FadeIn delay={0.08}>
-              <p className="mt-4 font-body text-sm text-white/50">
-                {latest.type}
-              </p>
+              <AnimatePresence mode="wait">
+                <motion.p
+                  key={`${latest.slug}-type`}
+                  className="mt-4 font-body text-sm text-white/50"
+                  {...projectTransition}
+                >
+                  {latest.type}
+                </motion.p>
+              </AnimatePresence>
             </FadeIn>
 
             <FadeIn delay={0.14}>
-              <p className="mt-10 max-w-md font-body text-base leading-relaxed text-white/55">
-                {latest.description}
-              </p>
+              <AnimatePresence mode="wait">
+                <motion.p
+                  key={`${latest.slug}-description`}
+                  className="mt-10 max-w-md font-body text-base leading-relaxed text-white/55"
+                  {...projectTransition}
+                >
+                  {latest.description}
+                </motion.p>
+              </AnimatePresence>
             </FadeIn>
 
             <FadeIn delay={0.2}>
@@ -70,12 +97,20 @@ export default function ProjectsShowcase() {
               </MagneticButton>
             </FadeIn>
 
-            <div className="mt-24 flex items-center gap-6 font-body text-sm text-white/55">
-              <span>{currentProjectNumber}</span>
+            <div className="mt-14 flex flex-wrap items-center gap-4 font-body text-sm text-white/55 md:mt-24 md:gap-6">
+              <AnimatePresence mode="wait">
+                <motion.span
+                  key={`${latest.slug}-counter`}
+                  className="inline-block"
+                  {...projectTransition}
+                >
+                  {currentProjectNumber}
+                </motion.span>
+              </AnimatePresence>
               <span className="h-px w-16 bg-white/25" />
               <span>{totalProjects}</span>
 
-              <div className="ml-8 flex gap-3">
+              <div className="ml-0 flex gap-3 sm:ml-8">
                 <button
                   type="button"
                   aria-label="Projeto anterior"
@@ -103,20 +138,33 @@ export default function ProjectsShowcase() {
             <Link
               href={`/projetos/${latest.slug}`}
               data-cursor="Projeto"
-              className="group block h-[620px] overflow-hidden rounded-[28px] bg-white/5"
+              className="group relative block h-[360px] overflow-hidden rounded-[24px] bg-white/5 sm:h-[460px] md:h-[620px] md:rounded-[28px]"
             >
-              <Image
-                src={latest.image}
-                alt={latest.title}
-                width={900}
-                height={1100}
-                className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
-              />
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={`${latest.slug}-image`}
+                  className="absolute inset-0"
+                  initial={{ opacity: 0, y: 16, scale: 1.02 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -12 }}
+                  transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <Image
+                    src={latest.image}
+                    alt={latest.title}
+                    width={900}
+                    height={1100}
+                    sizes="(max-width: 1024px) 100vw, 55vw"
+                    loading="lazy"
+                    className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+                  />
+                </motion.div>
+              </AnimatePresence>
             </Link>
           </FadeIn>
         </div>
 
-        <div className="mb-14 flex items-end justify-between">
+        <div className="mb-12 flex items-end justify-between md:mb-14">
           <div>
             <FadeIn>
               <p className="mb-6 font-body text-xs font-bold uppercase tracking-[0.3em] text-white/35">
@@ -124,7 +172,7 @@ export default function ProjectsShowcase() {
               </p>
             </FadeIn>
 
-            <h2 className="font-clash max-w-3xl text-5xl font-medium leading-[1] tracking-[-0.03em] md:text-6xl">
+            <h2 className="font-clash max-w-3xl text-4xl font-medium leading-[1] tracking-[-0.03em] sm:text-5xl md:text-6xl">
               <Reveal>Soluções que geram</Reveal>
               <Reveal delay={0.08}>
                 valor e{" "}
@@ -144,13 +192,15 @@ export default function ProjectsShowcase() {
           </MagneticButton>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+        <div className="flex gap-5 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-4 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:grid md:gap-6 md:overflow-visible md:pb-0 md:snap-none md:grid-cols-2 xl:grid-cols-4">
           {projects.map((project, index) => (
-            <FadeIn key={project.id} delay={index * 0.08}>
+            <FadeIn
+              key={project.id}
+              delay={index * 0.08}
+              className="min-w-[86vw] shrink-0 snap-center md:min-w-0 md:shrink"
+            >
               <motion.div
-                whileHover={{
-                  y: -10,
-                }}
+                whileHover={{ y: -10 }}
                 transition={{
                   type: "spring",
                   stiffness: 260,
@@ -163,12 +213,14 @@ export default function ProjectsShowcase() {
                   data-cursor="Ver case"
                   className="group block h-full overflow-hidden rounded-[22px] border border-white/10 bg-white/[0.03] transition duration-300 hover:bg-white/[0.06]"
                 >
-                  <div className="h-[310px] overflow-hidden">
+                  <div className="h-[240px] overflow-hidden sm:h-[310px]">
                     <Image
                       src={project.image}
                       alt={project.title}
                       width={600}
                       height={700}
+                      sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 25vw"
+                      loading="lazy"
                       className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                     />
                   </div>
@@ -178,7 +230,7 @@ export default function ProjectsShowcase() {
                       {project.category}
                     </span>
 
-                    <h3 className="font-clash mt-5 text-3xl font-medium tracking-[-0.03em]">
+                    <h3 className="font-clash mt-5 text-2xl font-medium tracking-[-0.03em] sm:text-3xl">
                       {project.title}
                     </h3>
 

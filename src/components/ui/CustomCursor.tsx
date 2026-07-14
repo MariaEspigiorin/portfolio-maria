@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 
 export default function CustomCursor() {
   const [isHovering, setIsHovering] = useState(false);
+  const [isFinePointer, setIsFinePointer] = useState(false);
 
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
@@ -20,6 +21,24 @@ export default function CustomCursor() {
   });
 
   useEffect(() => {
+    const pointerQuery = window.matchMedia(
+      "(hover: hover) and (pointer: fine) and (min-width: 1024px)",
+    );
+    const updatePointer = () => setIsFinePointer(pointerQuery.matches);
+
+    updatePointer();
+    pointerQuery.addEventListener("change", updatePointer);
+
+    return () => {
+      pointerQuery.removeEventListener("change", updatePointer);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!isFinePointer) {
+      return;
+    }
+
     const moveCursor = (event: MouseEvent) => {
       mouseX.set(event.clientX);
       mouseY.set(event.clientY);
@@ -50,11 +69,15 @@ export default function CustomCursor() {
       window.removeEventListener("mouseover", handleMouseOver);
       window.removeEventListener("mouseout", handleMouseOut);
     };
-  }, [mouseX, mouseY]);
+  }, [isFinePointer, mouseX, mouseY]);
+
+  if (!isFinePointer) {
+    return null;
+  }
 
   return (
     <motion.div
-      className="pointer-events-none fixed left-0 top-0 z-[9999] hidden rounded-full md:block"
+      className="pointer-events-none fixed left-0 top-0 z-[9999] hidden rounded-full lg:block"
       style={{
         x: smoothX,
         y: smoothY,

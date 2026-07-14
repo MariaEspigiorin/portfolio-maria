@@ -1,7 +1,12 @@
 "use client";
 
-import { motion, useMotionValue, useSpring } from "framer-motion";
-import { ReactNode, MouseEvent } from "react";
+import {
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+} from "framer-motion";
+import { ReactNode, MouseEvent, useEffect, useState } from "react";
 
 type MagneticButtonProps = {
   children: ReactNode;
@@ -12,6 +17,8 @@ export default function MagneticButton({
   children,
   className = "",
 }: MagneticButtonProps) {
+  const prefersReducedMotion = useReducedMotion();
+  const [supportsHover, setSupportsHover] = useState(false);
   const x = useMotionValue(0);
   const y = useMotionValue(0);
 
@@ -24,6 +31,22 @@ export default function MagneticButton({
     stiffness: 180,
     damping: 18,
   });
+
+  useEffect(() => {
+    const hoverQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const updateHover = () => setSupportsHover(hoverQuery.matches);
+
+    updateHover();
+    hoverQuery.addEventListener("change", updateHover);
+
+    return () => {
+      hoverQuery.removeEventListener("change", updateHover);
+    };
+  }, []);
+
+  if (!supportsHover || prefersReducedMotion) {
+    return <div className={className}>{children}</div>;
+  }
 
   function handleMouseMove(event: MouseEvent<HTMLDivElement>) {
     const rect = event.currentTarget.getBoundingClientRect();

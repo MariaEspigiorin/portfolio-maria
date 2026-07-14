@@ -37,9 +37,9 @@ const socialLinks = [
 
 export default function Footer() {
   return (
-    <footer data-theme="dark" className="bg-[#050B09] px-8 text-white">
+    <footer data-theme="dark" className="bg-[#050B09] px-5 text-white sm:px-6 md:px-8">
       <FadeIn className="mx-auto max-w-[1500px]">
-        <div className="grid gap-14 border-b border-white/10 py-16 md:grid-cols-[1.2fr_0.8fr_0.8fr_1fr]">
+        <div className="grid gap-12 border-b border-white/10 py-14 md:grid-cols-2 md:gap-14 md:py-16 lg:grid-cols-[1.2fr_0.8fr_0.8fr_1fr]">
           <div>
             <div className="mb-8 flex items-center gap-3">
               <Image
@@ -47,6 +47,8 @@ export default function Footer() {
                 alt="Maria Espigiorin"
                 width={46}
                 height={46}
+                sizes="46px"
+                loading="lazy"
               />
 
               <div>
@@ -149,7 +151,7 @@ export default function Footer() {
         <div className="flex flex-wrap items-center justify-between gap-4 py-6 font-body text-xs text-white/35">
           <p>© 2026 Maria Espigiorin. Todos os direitos reservados.</p>
 
-          <div className="flex gap-8">
+          <div className="flex flex-wrap gap-5 sm:gap-8">
             <span>Privacidade</span>
             <span>Termos</span>
           </div>

@@ -57,4 +57,16 @@ export const projects: Project[] = [
     gallery: ["/projects/portfolio-2.png", "/projects/portfolio-3.png"],
     description: "Portfólio pessoal com foco em design, branding e tecnologia.",
   },
+  {
+    id: "05",
+    title: "Structra",
+    slug: "structra",
+    category: "Full Stack",
+    type: "Produto Digital · Sistema",
+    image: "/projects/structra.png",
+    cover: "/projects/structra.png",
+    gallery: ["/projects/structra.png", "/projects/structra.png"],
+    description:
+      "Plataforma de produtividade e gestão de rotina com agenda, tarefas, recorrência e análise de tempo.",
+  },
 ];
