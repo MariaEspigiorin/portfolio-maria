@@ -11,6 +11,7 @@ type Theme = "light" | "dark";
 
 function useHeaderTheme() {
   const [theme, setTheme] = useState<Theme>("light");
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
     let frame = 0;
@@ -28,6 +29,8 @@ function useHeaderTheme() {
       if (themedElement instanceof HTMLElement) {
         setTheme(themedElement.dataset.theme === "dark" ? "dark" : "light");
       }
+
+      setScrolled(window.scrollY > 20);
     };
 
     const requestUpdate = () => {
@@ -53,11 +56,12 @@ function useHeaderTheme() {
     };
   }, []);
 
-  return theme;
+  return { theme, scrolled };
 }
 
 export default function Header() {
-  const headerDark = useHeaderTheme() === "dark";
+  const { theme, scrolled } = useHeaderTheme();
+  const headerDark = theme === "dark";
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -83,9 +87,19 @@ export default function Header() {
   return (
     <header
       className={cn(
-        "fixed left-0 top-0 z-[100] w-full px-5 py-4 transition-[background-color,color,border-color] duration-[400ms] ease-out sm:px-6 md:px-8 md:py-7",
+        "fixed left-0 top-0 z-[100] w-full border-b px-5 py-4 transition-[background-color,color,border-color,box-shadow,backdrop-filter] duration-[400ms] ease-out motion-reduce:transition-none sm:px-6 md:px-8 md:py-7",
         headerDark ? "text-white" : "text-[#171717]",
+        !scrolled && "border-transparent bg-transparent shadow-none backdrop-blur-0",
+        scrolled &&
+          (headerDark
+            ? "border-white/10 bg-[#050B09]/55 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] backdrop-blur-md backdrop-saturate-125 md:backdrop-blur-lg"
+            : "border-black/10 bg-[#F6F3ED]/55 shadow-[inset_0_1px_0_rgba(255,255,255,0.45)] backdrop-blur-md backdrop-saturate-125 md:backdrop-blur-lg"),
       )}
+      style={{
+        WebkitBackdropFilter: scrolled
+          ? "blur(14px) saturate(120%)"
+          : undefined,
+      }}
     >
       <div className="relative z-10 mx-auto grid max-w-[1500px] grid-cols-[auto_1fr] items-center gap-4 md:gap-10">
         <MagneticButton className="inline-flex">

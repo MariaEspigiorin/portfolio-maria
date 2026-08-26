@@ -108,7 +108,7 @@ export default function Hero() {
         <div className="mt-8 flex w-full items-end justify-between pb-8 md:mt-20 md:pb-10">
           <div>
             <p className="font-body mb-4 text-[10px] font-bold uppercase tracking-[0.18em] text-black/65 md:mb-6 md:text-xs md:tracking-[0.22em]">
-              Alguns clientes
+              Marcas que confiam no meu trabalho
             </p>
 
             <ClientsMarquee />
