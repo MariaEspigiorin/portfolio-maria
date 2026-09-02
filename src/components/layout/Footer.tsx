@@ -152,8 +152,20 @@ export default function Footer() {
           <p>© 2026 Maria Espigiorin. Todos os direitos reservados.</p>
 
           <div className="flex flex-wrap gap-5 sm:gap-8">
-            <span>Privacidade</span>
-            <span>Termos</span>
+            <Link
+              href="/privacidade"
+              data-cursor="Abrir"
+              className="transition hover:text-[#5C7B68]"
+            >
+              Privacidade
+            </Link>
+            <Link
+              href="/privacidade#termos"
+              data-cursor="Abrir"
+              className="transition hover:text-[#5C7B68]"
+            >
+              Termos
+            </Link>
           </div>
         </div>
       </FadeIn>
