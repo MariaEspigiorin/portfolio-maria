@@ -1,3 +1,13 @@
+export const projectFilters = [
+  "All Projects",
+  "Web & UI/UX",
+  "Branding",
+  "Social Media & Advertising",
+  "Packaging",
+] as const;
+
+export type ProjectArea = Exclude<(typeof projectFilters)[number], "All Projects">;
+
 export type Project = {
   id: string;
   slug: string;
@@ -8,6 +18,7 @@ export type Project = {
   cover: string;
   gallery: string[];
   description: string;
+  areas: ProjectArea[];
 };
 
 export const projects: Project[] = [
@@ -22,6 +33,7 @@ export const projects: Project[] = [
     gallery: ["/projects/farbenblind-2.jpeg", "/projects/farbenblind-3.jpeg"],
     description:
       "Identidade visual e direção de arte para cervejaria artesanal.",
+    areas: ["Branding", "Packaging"],
   },
   {
     id: "02",
@@ -34,6 +46,7 @@ export const projects: Project[] = [
     gallery: ["/projects/tropdan-2.png", "/projects/tropdan-3.png"],
     description:
       "Presença digital para uma marca de alimentos derivados da banana.",
+    areas: ["Web & UI/UX", "Social Media & Advertising"],
   },
   {
     id: "03",
@@ -45,6 +58,7 @@ export const projects: Project[] = [
     cover: "/projects/martial-spirit-1.png",
     gallery: ["/projects/martial-spirit-2.png", "/projects/martial-spirit-3.png"],
     description: "RPG educacional inspirado nos valores do Karate-Do.",
+    areas: ["Web & UI/UX"],
   },
   {
     id: "04",
@@ -56,6 +70,7 @@ export const projects: Project[] = [
     cover: "/projects/portfolio-1.png",
     gallery: ["/projects/portfolio-2.png", "/projects/portfolio-3.png"],
     description: "Portfólio pessoal com foco em design, branding e tecnologia.",
+    areas: ["Web & UI/UX"],
   },
   {
     id: "05",
@@ -68,5 +83,6 @@ export const projects: Project[] = [
     gallery: ["/projects/structra.png", "/projects/structra.png"],
     description:
       "Plataforma de produtividade e gestão de rotina com agenda, tarefas, recorrência e análise de tempo.",
+    areas: ["Web & UI/UX"],
   },
 ];

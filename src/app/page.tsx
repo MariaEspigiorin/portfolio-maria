@@ -2,6 +2,7 @@ import Header from "../components/layout/Header";
 import Footer from "../components/layout/Footer";
 import Hero from "../components/home/Hero";
 import ProjectsShowcase from "../components/home/ProjectsShowcase";
+import SelectedWork from "../components/home/SelectedWork";
 import ProcessExpertiseServices from "../components/home/ProcessExpertiseServices";
 import About from "../components/home/About";
 import Testimonials from "../components/home/Testimonials";
@@ -13,6 +14,7 @@ export default function Home() {
       <Header />
       <Hero />
       <ProjectsShowcase />
+      <SelectedWork />
       <ProcessExpertiseServices />
       <About />
       <Testimonials />

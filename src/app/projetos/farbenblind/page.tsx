@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import Header from "../../../components/layout/Header";
@@ -9,6 +10,11 @@ import Reveal from "../../../components/animations/Reveal";
 import { projects } from "../../../data/projects";
 
 const project = projects.find((item) => item.slug === "farbenblind")!;
+
+export const metadata: Metadata = {
+  title: "Farbenblind — Branding e direção de arte | Maria Espigiorin",
+  description: "Identidade visual e direção de arte para a cervejaria artesanal Farbenblind.",
+};
 
 export default function FarbenblindPage() {
   return (

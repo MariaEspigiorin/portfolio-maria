@@ -5,7 +5,8 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { projects } from "../../data/projects";
+import { editorialCases } from "../../data/editorialCases";
+import { projectFilters, projects, type Project } from "../../data/projects";
 import FadeIn from "../animations/FadeIn";
 import MagneticButton from "../animations/MagneticButton";
 import Reveal from "../animations/Reveal";
@@ -17,15 +18,40 @@ const projectTransition = {
   transition: { duration: 0.32, ease: [0.22, 1, 0.36, 1] },
 } as const;
 
+const availableProjects: Project[] = [
+  ...projects,
+  ...editorialCases
+    .filter((study) => study.status === "published" && study.media.length > 0)
+    .map((study) => ({
+      id: study.slug,
+      slug: study.slug,
+      title: study.title,
+      category: study.category,
+      type: study.areas.join(" · "),
+      image: study.media[0].src,
+      cover: study.media[0].src,
+      gallery: study.media.map((asset) => asset.src),
+      description: study.introduction,
+      areas: study.areas,
+    })),
+];
+
 export default function ProjectsShowcase() {
+  const [selectedFilter, setSelectedFilter] = useState<(typeof projectFilters)[number]>("All Projects");
   const [activeIndex, setActiveIndex] = useState(0);
   const [featuredIndex, setFeaturedIndex] = useState(0);
   const [visibleCount, setVisibleCount] = useState(1);
   const [slideDirection, setSlideDirection] = useState(1);
   const featuredCarouselRef = useRef<HTMLDivElement>(null);
-  const latest = projects[activeIndex];
+  const filteredProjects = useMemo(
+    () => selectedFilter === "All Projects"
+      ? availableProjects
+      : availableProjects.filter((project) => project.areas.includes(selectedFilter)),
+    [selectedFilter],
+  );
+  const latest = filteredProjects[activeIndex];
   const currentProjectNumber = String(activeIndex + 1).padStart(2, "0");
-  const totalProjects = String(projects.length).padStart(2, "0");
+  const totalProjects = String(filteredProjects.length).padStart(2, "0");
   const currentFeaturedNumber = String(featuredIndex + 1).padStart(2, "0");
 
   useEffect(() => {
@@ -41,7 +67,7 @@ export default function ProjectsShowcase() {
     const updateVisibleCount = () => {
       const containerWidth = carousel.getBoundingClientRect().width;
       const nextVisibleCount = Math.min(
-        projects.length,
+        filteredProjects.length,
         Math.max(
           1,
           Math.floor((containerWidth + gap) / (cardMinWidth + gap)),
@@ -59,46 +85,66 @@ export default function ProjectsShowcase() {
     return () => {
       observer.disconnect();
     };
-  }, []);
+  }, [filteredProjects.length]);
 
   const visibleProjects = useMemo(
     () =>
-      Array.from({ length: visibleCount }, (_, index) => {
-        const projectIndex = (featuredIndex + index) % projects.length;
-        return projects[projectIndex];
+      Array.from({ length: Math.min(visibleCount, filteredProjects.length) }, (_, index) => {
+        const projectIndex = (featuredIndex + index) % filteredProjects.length;
+        return filteredProjects[projectIndex];
       }),
-    [featuredIndex, visibleCount],
+    [featuredIndex, filteredProjects, visibleCount],
   );
+
+  function selectFilter(filter: (typeof projectFilters)[number]) {
+    setSelectedFilter(filter);
+    setActiveIndex(0);
+    setFeaturedIndex(0);
+    setSlideDirection(1);
+  }
 
   function showPreviousProject() {
     setActiveIndex((currentIndex) =>
-      currentIndex === 0 ? projects.length - 1 : currentIndex - 1,
+      currentIndex === 0 ? filteredProjects.length - 1 : currentIndex - 1,
     );
   }
 
   function showNextProject() {
     setActiveIndex((currentIndex) =>
-      currentIndex === projects.length - 1 ? 0 : currentIndex + 1,
+      currentIndex === filteredProjects.length - 1 ? 0 : currentIndex + 1,
     );
   }
 
   function showPreviousFeaturedProjects() {
     setSlideDirection(-1);
     setFeaturedIndex((currentIndex) =>
-      currentIndex === 0 ? projects.length - 1 : currentIndex - 1,
+      currentIndex === 0 ? filteredProjects.length - 1 : currentIndex - 1,
     );
   }
 
   function showNextFeaturedProjects() {
     setSlideDirection(1);
     setFeaturedIndex((currentIndex) =>
-      currentIndex === projects.length - 1 ? 0 : currentIndex + 1,
+      currentIndex === filteredProjects.length - 1 ? 0 : currentIndex + 1,
     );
   }
 
   return (
     <section id="projetos" data-theme="dark" className="bg-[#050B09] text-white">
       <div className="mx-auto max-w-[1500px] px-5 py-20 sm:px-6 md:px-8 md:py-28">
+        <div role="group" aria-label="Filtrar projetos por área" className="mb-12 flex flex-wrap gap-x-6 gap-y-3 border-b border-white/15 pb-6 font-body text-xs font-bold uppercase tracking-[0.12em] md:mb-16">
+          {projectFilters.map((filter) => (
+            <button
+              key={filter}
+              type="button"
+              aria-pressed={selectedFilter === filter}
+              onClick={() => selectFilter(filter)}
+              className={`rounded-sm pb-2 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white ${selectedFilter === filter ? "border-b border-white text-white" : "text-white/45 hover:text-white"}`}
+            >
+              {filter}
+            </button>
+          ))}
+        </div>
         <div className="mb-20 grid items-center gap-10 md:gap-14 lg:mb-28 lg:grid-cols-[0.9fr_1.1fr]">
           <div>
             <FadeIn>

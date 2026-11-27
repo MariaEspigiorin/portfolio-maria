@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import Header from "../../../components/layout/Header";
@@ -9,6 +10,11 @@ import Reveal from "../../../components/animations/Reveal";
 import { projects } from "../../../data/projects";
 
 const project = projects.find((item) => item.slug === "structra")!;
+
+export const metadata: Metadata = {
+  title: "Structra — Produto digital e sistema | Maria Espigiorin",
+  description: "Plataforma de produtividade e gestão de rotina com agenda, tarefas, recorrência e análise de tempo.",
+};
 
 const projectInfo = [
   ["Tipo", "Produto Digital"],

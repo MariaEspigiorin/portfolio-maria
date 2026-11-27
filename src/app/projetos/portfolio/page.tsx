@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import Header from "../../../components/layout/Header";
@@ -9,6 +10,11 @@ import Reveal from "../../../components/animations/Reveal";
 import { projects } from "../../../data/projects";
 
 const project = projects.find((item) => item.slug === "portfolio")!;
+
+export const metadata: Metadata = {
+  title: "Portfólio — Design e front-end | Maria Espigiorin",
+  description: "Projeto do portfólio de Maria Espigiorin, com foco em design de interfaces, branding e desenvolvimento front-end.",
+};
 
 const positioningPillars = [
   {

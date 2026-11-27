@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import Header from "../../../components/layout/Header";
@@ -10,10 +11,15 @@ import { projects } from "../../../data/projects";
 
 const project = projects.find((item) => item.slug === "tropdan")!;
 
+export const metadata: Metadata = {
+  title: "Tropdan — E-commerce e comunicação digital | Maria Espigiorin",
+  description: "Case Tropdan: e-commerce desenvolvido do zero, UI/UX, integrações, direção visual e social media design.",
+};
+
 const projectInfo = [
   ["Cliente", "Tropdan"],
   ["Área", "Alimentos & E-commerce"],
-  ["Minha atuação", "UI/UX\nWeb Design\nDesenvolvimento\nDesign Digital"],
+  ["Minha atuação", "UI/UX\nE-commerce\nDesenvolvimento\nDireção visual\nSocial media"],
   ["Ano", "2026"],
 ];
 
@@ -44,6 +50,32 @@ const roles = [
     "Design Digital",
     "Continuidade visual da marca em conteúdos e materiais utilizados na comunicação digital.",
   ],
+  [
+    "Diagnóstico & conteúdo",
+    "Auditoria do Instagram, análise de concorrentes e do comportamento do público para orientar o planejamento editorial.",
+  ],
+  [
+    "Social media design",
+    "Peças para campanhas comerciais e institucionais, produtos, alimentação saudável e bastidores da produção.",
+  ],
+];
+
+const profileDiagnostic = [
+  ["9.987", "seguidores"],
+  ["81 mil", "de alcance"],
+  ["19,7 mil", "alcance da melhor publicação"],
+  ["71,3%", "público feminino"],
+];
+
+const tropdanProducts = [
+  "Bananinha Tropdan", "Banana Passa", "Sublime", "Divina", "Trop Energia",
+];
+
+const editorialFronts = [
+  ["Marca", "A trajetória de uma empresa familiar e as pessoas por trás da produção."],
+  ["Produto", "Apresentação da linha e de diferentes momentos de consumo."],
+  ["Conteúdo", "Alimentação saudável, processos e bastidores da produção."],
+  ["Campanhas", "Ações comerciais e institucionais conectadas ao calendário editorial."],
 ];
 
 const resultPoints = [
@@ -337,8 +369,8 @@ export default function TropdanPage() {
             <div className="mt-10 grid gap-8 lg:mt-12 lg:grid-cols-[0.8fr_1fr]">
               <FadeIn>
                 <p className="font-body max-w-xl text-base leading-relaxed text-black/60 md:text-lg">
-                  Desenvolvimento de um ecossistema digital para a Tropdan,
-                  conectando experiência de compra, gestão da operação e
+                  E-commerce desenvolvido do zero para a Tropdan, conectando
+                  experiência de compra, gestão da operação, integrações e
                   comunicação da marca em uma única estrutura.
                 </p>
               </FadeIn>
@@ -726,10 +758,10 @@ export default function TropdanPage() {
               </FadeIn>
               <FadeIn>
                 <p className="font-body max-w-2xl text-base leading-relaxed text-black/60 md:text-lg">
-                  O trabalho com a Tropdan também se estende à comunicação da
-                  marca, criando peças digitais e conteúdos que mantêm
-                  consistência entre produto, redes sociais e experiência de
-                  compra.
+                  O trabalho também abrange direção visual e social media
+                  design. A auditoria do Instagram, a análise de concorrentes
+                  e a leitura do público orientaram o planejamento editorial
+                  e a criação de campanhas comerciais e institucionais.
                 </p>
               </FadeIn>
             </div>
@@ -748,6 +780,71 @@ export default function TropdanPage() {
                 />
               ))}
             </div>
+          </div>
+        </section>
+
+        <section data-theme="dark" className="bg-[#050B09] px-5 py-20 text-white sm:px-6 md:px-8 md:py-28">
+          <div className="mx-auto max-w-[1500px]">
+            <CaseLabel dark>Diagnóstico do perfil · maio de 2026</CaseLabel>
+            <div className="grid gap-10 lg:grid-cols-[0.9fr_1fr] lg:gap-20">
+              <h2 className="font-clash max-w-4xl text-4xl font-medium leading-[1] tracking-[-0.04em] sm:text-5xl md:text-7xl">
+                <Reveal>Antes de criar,</Reveal>
+                <Reveal delay={0.08}>entender o público.</Reveal>
+              </h2>
+              <FadeIn className="space-y-5 font-body text-base leading-relaxed text-white/65 md:text-lg">
+                <p>A auditoria reuniu dados do Instagram, observação de concorrentes e análise do comportamento do público para orientar a comunicação.</p>
+                <p>Os números abaixo descrevem o perfil no momento do diagnóstico. Não representam crescimento ou resultado atribuído ao trabalho.</p>
+              </FadeIn>
+            </div>
+            <div className="mt-14 grid border-t border-white/15 sm:grid-cols-2 lg:grid-cols-4">
+              {profileDiagnostic.map(([value, label]) => (
+                <div key={label} className="border-b border-white/15 py-8 sm:pr-6 lg:border-r lg:px-8 lg:first:pl-0 lg:last:border-r-0">
+                  <p className="font-clash text-4xl font-medium tracking-[-0.04em] sm:text-5xl">{value}</p>
+                  <p className="font-body mt-3 text-xs uppercase tracking-[0.16em] text-white/50">{label}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section data-theme="light" className="px-5 py-20 sm:px-6 md:px-8 md:py-28">
+          <div className="mx-auto max-w-[1500px]">
+            <CaseLabel>Planejamento editorial</CaseLabel>
+            <div className="grid gap-10 lg:grid-cols-[0.8fr_1fr] lg:gap-20">
+              <h2 className="font-clash max-w-3xl text-4xl font-medium leading-[1] tracking-[-0.04em] sm:text-5xl md:text-7xl">
+                <Reveal>Produto, origem</Reveal>
+                <Reveal delay={0.08}>e cotidiano.</Reveal>
+              </h2>
+              <FadeIn>
+                <p className="font-body max-w-2xl text-base leading-relaxed text-black/60 md:text-lg">
+                  O plano articula a história familiar da Tropdan, a linha de produtos, conteúdos sobre alimentação saudável e os bastidores da produção. Essas frentes dão contexto às campanhas e às peças exibidas acima.
+                </p>
+              </FadeIn>
+            </div>
+            <div className="mt-14 grid border-t border-black/10 md:grid-cols-2">
+              {editorialFronts.map(([title, description], index) => (
+                <div key={title} className={`border-b border-black/10 py-7 md:px-8 ${index % 2 === 0 ? "md:border-r md:pl-0" : "md:pr-0"}`}>
+                  <h3 className="font-clash text-2xl font-medium">{title}</h3>
+                  <p className="font-body mt-3 max-w-lg text-sm leading-relaxed text-black/55">{description}</p>
+                </div>
+              ))}
+            </div>
+            <div className="mt-12 border-t border-black/10 pt-6">
+              <p className="font-body text-xs font-bold uppercase tracking-[0.18em] text-black/45">Produtos trabalhados</p>
+              <ul className="mt-5 flex flex-wrap gap-x-7 gap-y-3 font-body text-sm text-black/70">
+                {tropdanProducts.map((product) => <li key={product}>{product}</li>)}
+              </ul>
+            </div>
+            {process.env.NODE_ENV === "development" && (
+              <div className="font-body mt-12 grid gap-5 text-sm text-black/45 md:grid-cols-[1.4fr_0.6fr]">
+                <div className="flex min-h-48 items-center justify-center border border-dashed border-black/20 px-6 text-center">
+                  Adicionar o calendário editorial real
+                </div>
+                <div className="flex min-h-48 items-center justify-center border border-dashed border-black/20 px-6 text-center">
+                  Adicionar carrosséis documentados
+                </div>
+              </div>
+            )}
           </div>
         </section>
 
